@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h1>
+        Welcome, {{ session.get('user_name') }}
+    </h1>
+
+    <a class="btn"
+       href="{{ url_for('check_news') }}">
+        Check New Article
+    </a>
+
+    <h2>
+        Prediction History
+    </h2>
+
+    {% if predictions %}
+
+    <table>
+
+        <tr>
+            <th>Title</th>
+            <th>Result</th>
+            <th>Confidence</th>
+            <th>Date</th>
+        </tr>
+
+        {% for item in predictions %}
+
+        <tr>
+
+            <td>
+                {{ item["title"] }}
+            </td>
+
+            <td>
+
+                {% if item["result"] == "REAL" %}
+
+                    <span class="real">
+                        REAL
+                    </span>
+
+                {% else %}
+
+                    <span class="fake">
+                        FAKE
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+                {{ "%.2f"|format(item["confidence"]) }}%
+            </td>
+
+            <td>
+                {{ item["predicted_at"] }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p class="no-predictions">
+        No predictions available.
+    </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

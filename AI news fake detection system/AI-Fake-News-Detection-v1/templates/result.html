@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-box">
+
+    <h2>Prediction Result</h2>
+
+    <h3>
+        {{ title }}
+    </h3>
+
+
+    {% if result == "REAL" %}
+
+        <div class="real-result">
+
+            <h1>REAL NEWS</h1>
+
+            <p>
+                The model classified this news as REAL.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="fake-result">
+
+            <h1>FAKE NEWS</h1>
+
+            <p>
+                The model classified this news as FAKE.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="confidence">
+
+        <h3>
+            Confidence: {{ confidence }}%
+        </h3>
+
+    </div>
+
+
+    <div class="news-content">
+
+        <h3>News Content</h3>
+
+        <p>
+            {{ content }}
+        </p>
+
+    </div>
+
+
+    <a class="btn"
+       href="{{ url_for('check_news') }}">
+
+        Check Another News
+
+    </a>
+
+</div>
+
+{% endblock %}

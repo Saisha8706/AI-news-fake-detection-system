@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>
+        AI Fake News Detection System
+    </h1>
+
+    <p>
+        Detect whether a news article is REAL or FAKE
+        using Machine Learning.
+    </p>
+
+    {% if session.get('user_id') %}
+
+        <a class="btn"
+           href="{{ url_for('check_news') }}">
+            Check News
+        </a>
+
+    {% else %}
+
+        <a class="btn"
+           href="{{ url_for('register') }}">
+            Get Started
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<div class="cards">
+
+    <div class="card">
+
+        <h2>AI Based</h2>
+
+        <p>
+            Uses Machine Learning and NLP techniques
+            for news classification.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Fast Prediction</h2>
+
+        <p>
+            Enter news content and get prediction
+            quickly.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Prediction History</h2>
+
+        <p>
+            Previous predictions are stored in
+            the database.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

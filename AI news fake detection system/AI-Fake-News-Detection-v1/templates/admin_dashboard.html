@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-header">
+
+    <h1>
+        Admin Dashboard
+    </h1>
+
+    <a class="btn"
+       href="{{ url_for('admin_logout') }}">
+        Logout
+    </a>
+
+</div>
+
+
+<h2>
+    Registered Users
+</h2>
+
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Name</th>
+
+        <th>Email</th>
+
+        <th>Phone</th>
+
+        <th>Created</th>
+
+    </tr>
+
+
+    {% for user in users %}
+
+    <tr>
+
+        <td>
+            {{ user["id"] }}
+        </td>
+
+        <td>
+            {{ user["name"] }}
+        </td>
+
+        <td>
+            {{ user["email"] }}
+        </td>
+
+        <td>
+            {{ user["phone"] }}
+        </td>
+
+        <td>
+            {{ user["created_at"] }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<h2>
+    News Predictions
+</h2>
+
+
+<table>
+
+    <tr>
+
+        <th>User</th>
+
+        <th>News</th>
+
+        <th>Result</th>
+
+        <th>Confidence</th>
+
+        <th>Date</th>
+
+    </tr>
+
+
+    {% for item in predictions %}
+
+    <tr>
+
+        <td>
+            {{ item["name"] }}
+        </td>
+
+        <td>
+            {{ item["title"] }}
+        </td>
+
+        <td>
+
+            {% if item["result"] == "REAL" %}
+
+                <span class="real">
+                    REAL
+                </span>
+
+            {% else %}
+
+                <span class="fake">
+                    FAKE
+                </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+            {{ "%.2f"|format(item["confidence"]) }}%
+        </td>
+
+        <td>
+            {{ item["predicted_at"] }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
